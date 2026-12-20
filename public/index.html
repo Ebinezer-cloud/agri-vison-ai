@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>AgriVision AI</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><div><h1>AgriVision AI</h1><p data-t="tagline"></p></div></div>
+  <button id="lang" type="button">தமிழ்</button>
+</header>
+
+<main>
+  <section id="scan" class="view">
+    <div class="card">
+      <h2 data-t="scanTitle"></h2>
+      <p class="muted" data-t="scanHelp"></p>
+      <label><span data-t="cropName"></span><input id="cropName" maxlength="40"></label>
+      <label class="drop"><span data-t="choosePhoto"></span><input id="photo" type="file" accept="image/*" hidden></label>
+      <img id="preview" alt="" hidden>
+      <button id="diagnose" class="primary" type="button" data-t="analyse" disabled></button>
+    </div>
+    <div id="result" aria-live="polite"></div>
+    <div id="history"></div>
+  </section>
+
+  <section id="advice" class="view" hidden>
+    <form id="fertForm" class="card">
+      <h2 data-t="fertTitle"></h2>
+      <label><span data-t="crop"></span><select id="fertCrop"></select></label>
+      <label><span data-t="area"></span><input id="area" type="number" min="0.1" max="1000" step="0.1" value="1" required></label>
+      <button class="primary" data-t="calculate"></button>
+    </form>
+    <div id="fertResult" aria-live="polite"></div>
+    <form id="askForm" class="card">
+      <h2 data-t="askTitle"></h2>
+      <textarea id="question" rows="3" maxlength="500" required></textarea>
+      <button class="primary" data-t="ask"></button>
+    </form>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+
+  <section id="weather" class="view" hidden>
+    <form id="placeForm" class="card">
+      <h2 data-t="weatherTitle"></h2>
+      <label><span data-t="town"></span><input id="town" maxlength="60" required></label>
+      <div class="row"><button class="primary" data-t="search"></button><button id="gps" type="button" data-t="myLocation"></button></div>
+      <div id="placeList"></div>
+    </form>
+    <div id="forecast" aria-live="polite"></div>
+  </section>
+
+  <section id="market" class="view" hidden>
+    <form id="priceForm" class="card">
+      <h2 data-t="priceTitle"></h2>
+      <label><span data-t="state"></span><select id="state"></select></label>
+      <label><span data-t="commodity"></span><select id="commodity"></select></label>
+      <button class="primary" data-t="showPrices"></button>
+    </form>
+    <div id="priceResult" aria-live="polite"></div>
+  </section>
+</main>
+
+<nav>
+  <button type="button" data-view="scan" class="active"><b>🌿</b><span data-t="navScan"></span></button>
+  <button type="button" data-view="advice"><b>🌱</b><span data-t="navAdvice"></span></button>
+  <button type="button" data-view="weather"><b>🌦️</b><span data-t="navWeather"></span></button>
+  <button type="button" data-view="market"><b>₹</b><span data-t="navMarket"></span></button>
+</nav>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
